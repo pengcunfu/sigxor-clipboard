@@ -30,7 +30,7 @@ make clean         # 清理构建产物
 2. **`Makefile` 保持纯 ASCII**：`LC_ALL=C grep -c '[^ -~\t]' Makefile` 必须为 `0`，中文写进脚本或文档。
 3. **版本号三处同改**：`VERSION`、`SigXorClipboard/SigXorClipboard.csproj`（`Version` / `AssemblyVersion` / `FileVersion` / `InformationalVersion`）、`CHANGELOG.md`；改完跑 `make verify`。
 4. **数据目录**：用户数据在 `文档\FNSoftware\SigXorClipboard\`（`settings.json`、`clipboard.db`、`clipboard_images/`、`crash.log`）；不要写到 `%LOCALAPPDATA%`。旧 `文档\FNSoftware\DevEnv\Clipboard\` 与 `文档\FNSoftware\Clipboard\` 只读复制导入，不修改。
-5. **品牌**：产品 / 程序集 / 进程 / 产物名为 `SigXorClipboard`，界面显示名「熔岩剪贴板」；命名空间根 `SigXorClipboard`。
+5. **品牌**：产品 / 程序集 / 进程 / 产物名为 `SigXorClipboard`，界面显示名「燧岚剪贴板」；命名空间根 `SigXorClipboard`。
 6. **界面结构**：纯 WPF 原生界面——`Views/MainWindow` 与 `Views/SettingsWindow`；托盘使用 WinForms `NotifyIcon`，因此工程同时开启 `UseWPF` 与 `UseWindowsForms`，WinForms 的隐式 using 已移除，需要时显式写 `using Forms = System.Windows.Forms;`。
 7. **WPF 细则**：颜色只使用 `App.xaml` 里的资源画刷 key；窗口 `Icon="/Resources/icon.ico"`；页面级 XAML 异常是静默的，排查看 `文档\FNSoftware\SigXorClipboard\crash.log`。
 8. **服务层逻辑改动配测试**：格式化断言锁 `InvariantCulture`；一个被测类型一个文件。

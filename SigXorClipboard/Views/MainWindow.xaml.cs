@@ -9,7 +9,7 @@ using SigXorClipboard.ViewModels;
 
 namespace SigXorClipboard.Views;
 
-/// <summary>熔岩剪贴板主窗口（纯 WPF）：历史列表与详情，关闭默认隐藏到托盘。</summary>
+/// <summary>燧岚剪贴板主窗口（纯 WPF）：历史列表与详情，关闭默认隐藏到托盘。</summary>
 public partial class MainWindow : Window
 {
     public const double DefaultWidth = 960;
@@ -21,7 +21,7 @@ public partial class MainWindow : Window
     {
         _settings = settings;
         InitializeComponent();
-        Title = $"熔岩剪贴板 v{VersionInfo.Version}";
+        Title = $"燧岚剪贴板 v{VersionInfo.Version}";
         Width = DefaultWidth;
         Height = DefaultHeight;
         DataContext = new ClipboardViewModel(clipboard);

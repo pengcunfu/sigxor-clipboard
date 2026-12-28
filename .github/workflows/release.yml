@@ -171,7 +171,7 @@ jobs:
           $lines = @(
             "## ${{ env.PRODUCT_NAME }} $v",
             "",
-            "Windows 剪贴板历史工具（界面显示名「熔岩剪贴板」）。两种下载方式均需要 .NET 10 Desktop Runtime（x64）。",
+            "Windows 剪贴板历史工具（界面显示名「燧岚剪贴板」）。两种下载方式均需要 .NET 10 Desktop Runtime（x64）。",
             "",
             "### 下载",
             "",

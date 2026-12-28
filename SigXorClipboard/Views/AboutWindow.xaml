@@ -14,7 +14,7 @@
                    RenderOptions.BitmapScalingMode="HighQuality"
                    VerticalAlignment="Center" />
             <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
-                <TextBlock Text="熔岩剪贴板" FontSize="18" FontWeight="SemiBold"
+                <TextBlock Text="燧岚剪贴板" FontSize="18" FontWeight="SemiBold"
                            Foreground="{StaticResource TextPrimaryBrush}" />
                 <TextBlock x:Name="VersionText" Style="{StaticResource HintText}" Margin="0,4,0,0" />
             </StackPanel>

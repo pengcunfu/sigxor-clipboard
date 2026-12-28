@@ -33,7 +33,7 @@ Unicode true
   !error "SRCDIR must be defined (directory containing ${APP_ID}.exe and NOTICE)"
 !endif
 
-!define PRODUCT_NAME "熔岩剪贴板"
+!define PRODUCT_NAME "燧岚剪贴板"
 !define PRODUCT_PUBLISHER "燧岚"
 !define PRODUCT_URL "https://github.com/pengcunfu/sigxorclipboard"
 !define APP_KEY "Software\${APP_ID}"

@@ -80,7 +80,7 @@ public partial class App : Application
         // 复制历史条目时写回剪贴板，让监听器忽略这一次自身写入，避免重复记录。
         _clipboard.SelfWriteStarting += () => _watcher?.IgnoreNextCapture();
 
-        _tray = new TrayIconHost("熔岩剪贴板", LoadTrayIcon());
+        _tray = new TrayIconHost("燧岚剪贴板", LoadTrayIcon());
         _tray.MainWindowRequested += () => Dispatcher.InvokeAsync(ShowMainWindow);
         _tray.SettingsRequested += () => Dispatcher.InvokeAsync(ShowSettings);
         _tray.UpdateRequested += () => Dispatcher.BeginInvoke(new Action(() => _ = CheckUpdatesManuallyAsync()));
@@ -108,7 +108,7 @@ public partial class App : Application
     private void NotifyStartupHooks()
     {
         if (!string.IsNullOrEmpty(StartupHooks.UpdatedTo))
-            ShowBalloon("已更新", $"熔岩剪贴板已更新到 v{StartupHooks.UpdatedTo}。");
+            ShowBalloon("已更新", $"燧岚剪贴板已更新到 v{StartupHooks.UpdatedTo}。");
         else if (!string.IsNullOrEmpty(StartupHooks.RolledBackFrom))
             ShowBalloon(
                 "更新已回滚",
@@ -179,7 +179,7 @@ public partial class App : Application
         if (!ok && notify)
         {
             ShowBalloon(
-                "熔岩剪贴板",
+                "燧岚剪贴板",
                 $"快捷键 {hotkey} 注册失败，可能已被其它程序占用或格式无效。可在托盘菜单「设置」中更换。",
                 Forms.ToolTipIcon.Warning);
         }

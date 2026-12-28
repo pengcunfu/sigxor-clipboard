@@ -8,7 +8,7 @@ using SigXorClipboard.Services;
 
 namespace SigXorClipboard.ViewModels;
 
-/// <summary>熔岩剪贴板界面状态：历史列表 + 详情 + 还原 / 删除 / 清空 / 导出。</summary>
+/// <summary>燧岚剪贴板界面状态：历史列表 + 详情 + 还原 / 删除 / 清空 / 导出。</summary>
 public sealed class ClipboardViewModel : INotifyPropertyChanged, IDisposable
 {
     private static readonly (string Mode, string Label)[] ClearModes =

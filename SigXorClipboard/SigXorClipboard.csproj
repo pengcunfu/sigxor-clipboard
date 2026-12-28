@@ -10,10 +10,10 @@
     <UseWindowsForms>true</UseWindowsForms>
     <RootNamespace>SigXorClipboard</RootNamespace>
     <AssemblyName>SigXorClipboard</AssemblyName>
-    <Version>0.1.0</Version>
-    <AssemblyVersion>0.1.0.0</AssemblyVersion>
-    <FileVersion>0.1.0.0</FileVersion>
-    <InformationalVersion>0.1.0</InformationalVersion>
+    <Version>0.1.1</Version>
+    <AssemblyVersion>0.1.1.0</AssemblyVersion>
+    <FileVersion>0.1.1.0</FileVersion>
+    <InformationalVersion>0.1.1</InformationalVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Product>SigXorClipboard</Product>
     <Company>燧岚</Company>

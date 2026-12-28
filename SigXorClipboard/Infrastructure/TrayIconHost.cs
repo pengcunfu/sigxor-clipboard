@@ -10,6 +10,7 @@ internal sealed class TrayIconHost : IDisposable
 
     public event Action? MainWindowRequested;
     public event Action? SettingsRequested;
+    public event Action? UpdateRequested;
     public event Action? ExitRequested;
 
     public TrayIconHost(string text, System.Drawing.Icon? icon)
@@ -23,6 +24,7 @@ internal sealed class TrayIconHost : IDisposable
 
         _menu.Items.Add("显示主窗口", null, (_, _) => Raise(MainWindowRequested));
         _menu.Items.Add("设置", null, (_, _) => Raise(SettingsRequested));
+        _menu.Items.Add("检查更新", null, (_, _) => Raise(UpdateRequested));
         _menu.Items.Add(new Forms.ToolStripSeparator());
         _menu.Items.Add("退出", null, (_, _) => Raise(ExitRequested));
         _notifyIcon.ContextMenuStrip = _menu;

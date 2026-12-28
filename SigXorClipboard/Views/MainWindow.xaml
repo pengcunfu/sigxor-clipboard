@@ -129,6 +129,7 @@
                     <MenuItem Header="设置" Click="OnSettingsClick" />
                 </MenuItem>
                 <MenuItem Header="帮助(_H)">
+                    <MenuItem Header="检查更新" Click="OnCheckUpdateClick" />
                     <MenuItem Header="关于" Click="OnAboutClick" />
                 </MenuItem>
             </Menu>

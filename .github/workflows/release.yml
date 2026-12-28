@@ -139,6 +139,16 @@ jobs:
           $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $asset).Hash.ToLowerInvariant()
           [IO.File]::WriteAllText("${asset}.sha256", "$hash  $assetName`n", [Text.UTF8Encoding]::new($false))
 
+          # 客户端更新清单：固定走 releases/latest/download/latest.json 静态地址，不调用 api.github.com（免限流）
+          $tag = '${{ steps.ver.outputs.tag }}'
+          $manifest = [ordered]@{
+            version = $v
+            url     = "https://github.com/${{ github.repository }}/releases/download/$tag/$assetName"
+            sha256  = $hash
+          }
+          [IO.File]::WriteAllText('artifacts/publish/latest.json', ($manifest | ConvertTo-Json) + "`n", [Text.UTF8Encoding]::new($false))
+          if (-not (Test-Path 'artifacts/publish/latest.json')) { throw 'latest.json 未生成' }
+
           "asset=$asset" >> $env:GITHUB_OUTPUT
           "assetName=$assetName" >> $env:GITHUB_OUTPUT
           "installer=$installer" >> $env:GITHUB_OUTPUT
@@ -201,7 +211,7 @@ jobs:
           $asset = '${{ steps.asset.outputs.asset }}'
           $installer = '${{ steps.asset.outputs.installer }}'
           gh release create '${{ steps.ver.outputs.tag }}' `
-            $asset "${asset}.sha256" $installer "${installer}.sha256" 'artifacts/publish/NOTICE' `
+            $asset "${asset}.sha256" $installer "${installer}.sha256" 'artifacts/publish/NOTICE' 'artifacts/publish/latest.json' `
             --repo "${{ github.repository }}" `
             --title "${{ env.PRODUCT_NAME }} ${{ steps.ver.outputs.version }}" `
             --notes-file RELEASE_NOTES.md
@@ -215,5 +225,6 @@ jobs:
           path: |
             artifacts/publish/${{ env.APP_ID }}-${{ steps.ver.outputs.version }}-${{ env.RUNTIME }}.exe*
             artifacts/publish/${{ env.APP_ID }}-${{ steps.ver.outputs.version }}-${{ env.RUNTIME }}-setup.exe*
+            artifacts/publish/latest.json
             artifacts/publish/NOTICE
           retention-days: 30

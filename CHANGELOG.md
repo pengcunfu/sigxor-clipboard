@@ -17,6 +17,10 @@
 - 数据目录为 文档\FNSoftware\SigXorClipboard（设置、历史库、图片、crash.log）
 - 集成 NSIS 安装包：每用户安装无需管理员权限，开始菜单与可选桌面快捷方式、卸载程序与控制面板卸载项，卸载时保留用户数据
 - 版本管理三处同步（VERSION / csproj / CHANGELOG），提供 bump-version、verify-version 与 GitHub Actions 发布流水线
+- 自研自动更新：启动后延迟静默检查 GitHub Releases 的 `latest.json` 清单（走 `releases/latest/download/` 静态地址，不调用 GitHub API 免限流），发现新版本提示确认后下载 exe、校验 SHA256，由内嵌 `--updater` 进程备份并替换 exe 后重启；30 秒看门狗未收到就绪标记则自动回滚到上一版本
+- 手动检查更新入口：主窗口「帮助 → 检查更新」、托盘菜单「检查更新」、设置对话框与关于对话框的「检查更新」按钮
+- 设置新增「启动时自动检查更新」开关（默认开启）；环境变量 `SIGXORCLIPBOARD_UPDATE_MANIFEST` 可覆盖清单地址用于本地联调
+- 发布流水线生成并上传 `latest.json` 更新清单，更新重启后通过托盘气泡提示「已更新 / 已回滚」
 
 ### Fixed
 - 复制历史条目（文本 / 图片）不再由剪贴板监听重复记为副本，而是把原条目时间戳更新为现在并移到历史最前

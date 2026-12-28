@@ -21,6 +21,7 @@ public partial class SettingsWindow : Window
         HotkeyBox.Hotkey = current.Hotkey;
         MinimizeToTrayBox.IsChecked = current.MinimizeToTray;
         AutoStartBox.IsChecked = current.AutoStartWithWindows;
+        AutoCheckUpdatesBox.IsChecked = current.AutoCheckUpdates;
         VersionText.Text = $"SigXorClipboard {VersionInfo.Version}";
     }
 
@@ -43,10 +44,28 @@ public partial class SettingsWindow : Window
 
         bool autoStart = AutoStartBox.IsChecked == true;
         _settings.UpdateHotkey(canonical);
-        _settings.UpdateGeneral(MinimizeToTrayBox.IsChecked == true, autoStart);
+        _settings.UpdateGeneral(
+            MinimizeToTrayBox.IsChecked == true,
+            autoStart,
+            AutoCheckUpdatesBox.IsChecked == true);
         try { AutostartHelper.Set(autoStart); } catch { /* 注册表不可写时忽略 */ }
 
         DialogResult = true;
+    }
+
+    private async void OnCheckUpdateClick(object sender, RoutedEventArgs e)
+    {
+        CheckUpdateButton.IsEnabled = false;
+        CheckUpdateButton.Content = "正在检查…";
+        try
+        {
+            await UpdateService.CheckAndApplyAsync(silent: false, owner: this);
+        }
+        finally
+        {
+            CheckUpdateButton.Content = "检查更新";
+            CheckUpdateButton.IsEnabled = true;
+        }
     }
 
     private void OnOpenDataDirectoryClick(object sender, RoutedEventArgs e)

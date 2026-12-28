@@ -115,6 +115,12 @@ public partial class MainWindow : Window
         new AboutWindow { Owner = this }.ShowDialog();
     }
 
+    private async void OnCheckUpdateClick(object sender, RoutedEventArgs e)
+    {
+        Window? owner = IsVisible ? this : null;
+        await UpdateService.CheckAndApplyAsync(silent: false, owner);
+    }
+
     private static T? FindAncestor<T>(DependencyObject? node) where T : DependencyObject
     {
         while (node is not null)

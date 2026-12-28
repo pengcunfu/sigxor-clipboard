@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Navigation;
+using SigXorClipboard.Services;
 
 namespace SigXorClipboard.Views;
 
@@ -24,6 +25,22 @@ public partial class AboutWindow : Window
             // 系统没有默认浏览器时忽略
         }
         e.Handled = true;
+    }
+
+    private async void OnCheckUpdateClick(object sender, RoutedEventArgs e)
+    {
+        CheckUpdateButton.IsEnabled = false;
+        string original = CheckUpdateButton.Content as string ?? "检查更新";
+        CheckUpdateButton.Content = "正在检查…";
+        try
+        {
+            await UpdateService.CheckAndApplyAsync(silent: false, owner: this);
+        }
+        finally
+        {
+            CheckUpdateButton.Content = original;
+            CheckUpdateButton.IsEnabled = true;
+        }
     }
 
     private void OnCloseClick(object sender, RoutedEventArgs e) => Close();

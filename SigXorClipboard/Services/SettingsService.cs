@@ -142,10 +142,12 @@ public sealed class SettingsService
         Save();
     }
 
-    public void UpdateGeneral(bool minimizeToTray, bool autoStartWithWindows)
+    public void UpdateGeneral(bool minimizeToTray, bool autoStartWithWindows, bool? autoCheckUpdates = null)
     {
         Current.MinimizeToTray = minimizeToTray;
         Current.AutoStartWithWindows = autoStartWithWindows;
+        if (autoCheckUpdates is bool auto)
+            Current.AutoCheckUpdates = auto;
         Save();
     }
 }

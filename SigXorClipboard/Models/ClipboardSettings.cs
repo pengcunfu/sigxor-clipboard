@@ -10,4 +10,7 @@ public sealed class ClipboardSettings
     public bool MinimizeToTray { get; set; } = true;
 
     public bool AutoStartWithWindows { get; set; }
+
+    /// <summary>启动时自动检查更新。</summary>
+    public bool AutoCheckUpdates { get; set; } = true;
 }

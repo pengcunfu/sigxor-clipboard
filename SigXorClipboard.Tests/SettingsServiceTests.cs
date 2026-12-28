@@ -43,17 +43,28 @@ public sealed class SettingsServiceTests
             string path = Path.Combine(dir, "settings.json");
             var service = new SettingsService(path);
             service.UpdateHotkey("Ctrl+Alt+V");
-            service.UpdateGeneral(minimizeToTray: false, autoStartWithWindows: true);
+            service.UpdateGeneral(minimizeToTray: false, autoStartWithWindows: true, autoCheckUpdates: false);
 
             var reloaded = new SettingsService(path);
             Assert.Equal("Ctrl+Alt+V", reloaded.Current.Hotkey);
             Assert.False(reloaded.Current.MinimizeToTray);
             Assert.True(reloaded.Current.AutoStartWithWindows);
+            Assert.False(reloaded.Current.AutoCheckUpdates);
         }
         finally
         {
             Directory.Delete(dir, recursive: true);
         }
+    }
+
+    [Fact]
+    public void NormalizeKeepsDefaultAutoCheckUpdatesForOldSettings()
+    {
+        var settings = new ClipboardSettings();
+
+        SettingsService.Normalize(settings);
+
+        Assert.True(settings.AutoCheckUpdates);
     }
 
     [Fact]

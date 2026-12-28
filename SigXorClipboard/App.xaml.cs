@@ -29,7 +29,18 @@ public partial class App : Application
 
     protected override void OnStartup(StartupEventArgs e)
     {
+        // 更新/回滚助手模式：作为独立进程运行（旧 exe 的第二个实例），
+        // 不创建托盘与窗口，也不抢单实例锁，避免与正在运行的主进程冲突。
+        if (e.Args.Length > 0 && string.Equals(e.Args[0], "--updater", StringComparison.OrdinalIgnoreCase))
+        {
+            int code = Updater.Run(e.Args.Skip(1).ToArray());
+            Shutdown(code);
+            Environment.Exit(code);
+            return;
+        }
+
         base.OnStartup(e);
+        StartupHooks.ParseArgs(e.Args);
 
         DispatcherUnhandledException += (_, args) =>
         {
@@ -72,16 +83,67 @@ public partial class App : Application
         _tray = new TrayIconHost("熔岩剪贴板", LoadTrayIcon());
         _tray.MainWindowRequested += () => Dispatcher.InvokeAsync(ShowMainWindow);
         _tray.SettingsRequested += () => Dispatcher.InvokeAsync(ShowSettings);
+        _tray.UpdateRequested += () => Dispatcher.BeginInvoke(new Action(() => _ = CheckUpdatesManuallyAsync()));
         _tray.ExitRequested += () => Dispatcher.InvokeAsync(ExitApp);
 
         SingleInstance.StartActivateListener(Dispatcher, ShowMainWindow);
         ApplyHotkey(notify: true);
 
+        // 通知更新器看门狗：本次启动已成功完成初始化（标记出现才不会被自动回滚）
+        Updater.NotifyStartupReady();
+        NotifyStartupHooks();
+
         bool silent = e.Args.Any(a =>
             string.Equals(a, AutostartHelper.SilentArgument, StringComparison.OrdinalIgnoreCase));
         if (!silent)
             ShowMainWindow();
+
+        if (_settings.Current.AutoCheckUpdates)
+            _ = RunAutoUpdateCheckAsync();
     }
+
+    #region 更新
+
+    /// <summary>更新/回滚重启后通过托盘气泡提示结果。</summary>
+    private void NotifyStartupHooks()
+    {
+        if (!string.IsNullOrEmpty(StartupHooks.UpdatedTo))
+            ShowBalloon("已更新", $"熔岩剪贴板已更新到 v{StartupHooks.UpdatedTo}。");
+        else if (!string.IsNullOrEmpty(StartupHooks.RolledBackFrom))
+            ShowBalloon(
+                "更新已回滚",
+                $"新版本 v{StartupHooks.RolledBackFrom} 启动失败，已回滚到 v{StartupHooks.RolledBackTo}。",
+                Forms.ToolTipIcon.Warning);
+        else if (StartupHooks.ManualRollback)
+            ShowBalloon("已回滚", "已恢复到上一版本。", Forms.ToolTipIcon.Warning);
+    }
+
+    /// <summary>启动后延迟静默检查更新：有新版本才提示，已是最新或检查失败都不打扰。</summary>
+    private async Task RunAutoUpdateCheckAsync()
+    {
+        try
+        {
+            await Task.Delay(TimeSpan.FromSeconds(5));
+            if (_exiting)
+                return;
+            Window? owner = _mainWindow is { IsVisible: true } ? _mainWindow : null;
+            await UpdateService.CheckAndApplyAsync(silent: true, owner);
+        }
+        catch (Exception ex)
+        {
+            CrashLog.Write(ex, "AutoUpdateCheck");
+        }
+    }
+
+    private Task CheckUpdatesManuallyAsync()
+    {
+        if (_exiting)
+            return Task.CompletedTask;
+        Window? owner = _mainWindow is { IsVisible: true } ? _mainWindow : null;
+        return UpdateService.CheckAndApplyAsync(silent: false, owner);
+    }
+
+    #endregion
 
     #region 全局热键
 
@@ -217,6 +279,15 @@ public partial class App : Application
             _tray?.ShowBalloon(title, message, icon);
         else
             Dispatcher.BeginInvoke(new Action(() => _tray?.ShowBalloon(title, message, icon)));
+    }
+
+    /// <summary>请求主进程干净退出（供更新器替换 exe 前调用）。</summary>
+    public void RequestExit()
+    {
+        if (Dispatcher.CheckAccess())
+            ExitApp();
+        else
+            Dispatcher.BeginInvoke(new Action(ExitApp));
     }
 
     private void ExitApp()

@@ -1,0 +1,60 @@
+<Window x:Class="SigXorClipboard.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:SigXorClipboard.Controls"
+        Title="设置"
+        Width="460"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{StaticResource SurfaceBrush}"
+        Icon="/Resources/icon.ico">
+    <StackPanel Margin="20,16,20,16">
+        <TextBlock Text="设置" FontSize="18" FontWeight="SemiBold"/>
+
+        <TextBlock Text="全局快捷键" Style="{StaticResource FieldLabel}" Margin="0,16,0,6"/>
+        <controls:HotkeyRecorderBox x:Name="HotkeyBox" Height="52"/>
+        <TextBlock Text="按下快捷键会显示剪贴板历史窗口。"
+                   Style="{StaticResource HintText}" Margin="0,6,0,0"/>
+
+        <CheckBox x:Name="MinimizeToTrayBox"
+                  Content="关闭主窗口时最小化到托盘"
+                  Style="{StaticResource AppCheckBox}"
+                  Margin="0,16,0,0"/>
+        <CheckBox x:Name="AutoStartBox"
+                  Content="开机自动启动（启动后最小化到托盘）"
+                  Style="{StaticResource AppCheckBox}"
+                  Margin="0,10,0,0"/>
+
+        <TextBlock x:Name="ErrorText"
+                   Foreground="{StaticResource DangerBrush}"
+                   FontSize="12"
+                   TextWrapping="Wrap"
+                   Visibility="Collapsed"
+                   Margin="0,12,0,0"/>
+
+        <Border BorderBrush="{StaticResource SurfaceBorderBrush}" BorderThickness="0,1,0,0" Margin="0,18,0,0" Padding="0,12,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="VersionText" Style="{StaticResource HintText}"/>
+                    <TextBlock Text="数据目录：文档\FNSoftware\SigXorClipboard" Style="{StaticResource HintText}" Margin="0,3,0,0"/>
+                </StackPanel>
+                <Button Grid.Column="1"
+                        Content="打开数据目录"
+                        Style="{StaticResource SecondaryButton}"
+                        VerticalAlignment="Center"
+                        Margin="10,0,0,0"
+                        Click="OnOpenDataDirectoryClick"/>
+            </Grid>
+        </Border>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="取消" Style="{StaticResource SecondaryButton}" MinWidth="72" Click="OnCancelClick"/>
+            <Button Content="保存" Style="{StaticResource PrimaryButton}" MinWidth="72" Margin="8,0,0,0" Click="OnSaveClick"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

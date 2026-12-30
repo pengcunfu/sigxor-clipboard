@@ -14,7 +14,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
-$project = Join-Path $root 'SigXorClipboard\SigXorClipboard.csproj'
+$project = Join-Path $root 'SigxorClipboard\SigxorClipboard.csproj'
 $versionPath = Join-Path $root 'VERSION'
 
 if (-not (Test-Path $project)) {

@@ -4,7 +4,7 @@ Add-Type -AssemblyName WindowsBase
 $root = Split-Path -Parent $PSScriptRoot
 $designDir = Join-Path $root 'design\clipboard'
 $pngDir = Join-Path $designDir 'png'
-$resDir = Join-Path $root 'SigXorClipboard\Resources'
+$resDir = Join-Path $root 'SigxorClipboard\Resources'
 New-Item -ItemType Directory -Force -Path $pngDir, $resDir | Out-Null
 
 # 与 design\clipboard\clipboard.svg 保持一致的路径数据（1024 画布）

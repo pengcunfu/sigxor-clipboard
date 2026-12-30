@@ -1,6 +1,6 @@
 # 剪贴板图标
 
-SigXorClipboard 的应用图标：米黄色剪贴板 + 灰色夹子，右下角叠放一张带折角的灰色文档页。
+SigxorClipboard 的应用图标：米黄色剪贴板 + 灰色夹子，右下角叠放一张带折角的灰色文档页。
 
 ## 文件
 
@@ -20,5 +20,5 @@ SigXorClipboard 的应用图标：米黄色剪贴板 + 灰色夹子，右下角�
 
 ## 使用
 
-- 窗口 / 托盘 / exe 图标：`SigXorClipboard/Resources/icon.ico`
+- 窗口 / 托盘 / exe 图标：`SigxorClipboard/Resources/icon.ico`
 - 重新生成：运行 `scripts/generate-icon.ps1`（路径数据内嵌在脚本中，需与 `clipboard.svg` 同步）

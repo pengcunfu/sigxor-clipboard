@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SigxorClipboard/SigxorClipboard.csproj" />
+  <Project Path="SigxorClipboard.Tests/SigxorClipboard.Tests.csproj" />
+</Solution>

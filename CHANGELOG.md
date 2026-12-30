@@ -4,6 +4,15 @@
 
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [Unreleased]
+
+### Changed
+- 产品标识按 `BRAND-01`、`BRAND-07` 由 `SigXorClipboard` 改为 `SigxorClipboard`（工程、解决方案、命名空间、程序集、exe、安装目录、注册表卸载项与自启值、单实例名同步）；数据目录改为 `文档\FNSoftware\SigxorClipboard\`，首次启动只读导入旧目录 `文档\FNSoftware\SigXorClipboard\` 的设置并只读复制其数据库与图片，不改动旧目录；安装与卸载按 `BRAND-08` 清理旧标识的开始菜单目录、快捷方式、安装目录、自启值、应用键与卸载项
+- 安装程序开始菜单目录统一为无空格的 `SigXorClipboard`，目录内创建「燧岚剪贴板」与「SigXor Clipboard」两个启动快捷方式，开始菜单搜索中英文名称都能找到
+- 安装程序不再创建开始菜单卸载快捷方式，卸载改走 Windows「设置 > 应用」；桌面快捷方式改为可选组件且默认不勾选
+- 安装与卸载时清理旧版「燧岚剪贴板」「熔岩剪贴板」开始菜单目录、旧卸载快捷方式与历史桌面快捷方式
+- 安装程序按 `BRAND-05` 调整开始菜单入口：目录 `SigxorClipboard` 内只创建「燧岚剪贴板.lnk」一个启动快捷方式，不再创建英文搜索别名「Sigxor Clipboard.lnk」；安装与卸载同时清理旧版 `Sigxor Clipboard` / `SigXor Clipboard` 英文别名快捷方式与历史桌面快捷方式
+
 ## [0.1.1] - 2026-12-28
 
 ### Added
